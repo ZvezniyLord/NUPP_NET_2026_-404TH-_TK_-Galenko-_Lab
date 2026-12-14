@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authorization;
+using MusicContest.REST.Auth;
 using Microsoft.AspNetCore.Mvc;
 using MusicContest.Common.Services;
 using MusicContest.Infrastructure.Models;
@@ -37,6 +39,7 @@ public sealed class SongsController(ICrudServiceAsync<SongModel> service) : Cont
         catch (KeyNotFoundException) { return NotFound(); }
     }
 
+    [Authorize(Roles = ContestRoles.Administrator)]
     [HttpPost]
     public async Task<ActionResult<SongResponse>> Create(SongRequest input)
     {
@@ -46,6 +49,7 @@ public sealed class SongsController(ICrudServiceAsync<SongModel> service) : Cont
         return CreatedAtAction(nameof(GetById), new { id = song.Id }, ToResponse(song));
     }
 
+    [Authorize(Roles = ContestRoles.Administrator)]
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, SongRequest input)
     {
@@ -56,6 +60,7 @@ public sealed class SongsController(ICrudServiceAsync<SongModel> service) : Cont
         return await service.UpdateAsync(song) ? NoContent() : NotFound();
     }
 
+    [Authorize(Roles = ContestRoles.Administrator)]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {

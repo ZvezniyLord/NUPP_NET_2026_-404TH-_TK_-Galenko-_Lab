@@ -1,0 +1,404 @@
+[
+  {
+    "test": "Публічний каталог",
+    "method": "GET",
+    "path": "/api/songs?page=1&amount=2",
+    "role": "Anonymous",
+    "expected": 200,
+    "status": 200,
+    "response": [
+      {
+        "id": "0d5a3e67-c18b-4064-bd6b-8998adfb094d",
+        "title": "Україна",
+        "originalArtist": "Тарас Петриненко",
+        "durationSeconds": 247,
+        "key": "соль мажор"
+      },
+      {
+        "id": "49184de0-3bd5-4b09-9f37-27d79f819497",
+        "title": "Тримай",
+        "originalArtist": "Христина Соловій",
+        "durationSeconds": 213,
+        "key": "ля мінор"
+      }
+    ]
+  },
+  {
+    "test": "Запит без токена",
+    "method": "GET",
+    "path": "/api/performances",
+    "role": "Anonymous",
+    "expected": 401,
+    "status": 401,
+    "response": null
+  },
+  {
+    "test": "Запис без токена",
+    "method": "POST",
+    "path": "/api/songs",
+    "role": "Anonymous",
+    "expected": 401,
+    "status": 401,
+    "response": null
+  },
+  {
+    "test": "Реєстрація зі слабким паролем",
+    "method": "POST",
+    "path": "/register",
+    "role": "Anonymous",
+    "expected": 400,
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "PasswordTooShort": [
+          "Passwords must be at least 10 characters."
+        ],
+        "PasswordRequiresNonAlphanumeric": [
+          "Passwords must have at least one non alphanumeric character."
+        ],
+        "PasswordRequiresDigit": [
+          "Passwords must have at least one digit ('0'-'9')."
+        ],
+        "PasswordRequiresUpper": [
+          "Passwords must have at least one uppercase ('A'-'Z')."
+        ]
+      }
+    }
+  },
+  {
+    "test": "Реєстрація учасника",
+    "method": "POST",
+    "path": "/register",
+    "role": "Anonymous",
+    "expected": 200,
+    "status": 200,
+    "response": null
+  },
+  {
+    "test": "Повторна реєстрація",
+    "method": "POST",
+    "path": "/register",
+    "role": "Anonymous",
+    "expected": 400,
+    "status": 400,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "DuplicateUserName": [
+          "Username 'participant-01a1c41e5d07@example.test' is already taken."
+        ],
+        "DuplicateEmail": [
+          "Email 'participant-01a1c41e5d07@example.test' is already taken."
+        ]
+      }
+    }
+  },
+  {
+    "test": "Невірний пароль",
+    "method": "POST",
+    "path": "/login?useCookies=false",
+    "role": "Anonymous",
+    "expected": 401,
+    "status": 401,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+      "title": "Unauthorized",
+      "status": 401,
+      "detail": "Failed"
+    }
+  },
+  {
+    "test": "Некоректний Bearer",
+    "method": "GET",
+    "path": "/api/account/me",
+    "role": "Anonymous",
+    "expected": 401,
+    "status": 401,
+    "response": null
+  },
+  {
+    "test": "Вхід Participant",
+    "method": "POST",
+    "path": "/login?useCookies=false",
+    "role": "Anonymous",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "tokenType": "Bearer",
+      "accessToken": "[приховано]",
+      "expiresIn": 3600,
+      "refreshToken": "[приховано]"
+    }
+  },
+  {
+    "test": "Роль облікового запису",
+    "method": "GET",
+    "path": "/api/account/me",
+    "role": "Participant",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "displayName": "",
+      "email": "participant-01a1c41e5d07@example.test",
+      "roles": [
+        "Participant"
+      ]
+    }
+  },
+  {
+    "test": "Виступи після входу",
+    "method": "GET",
+    "path": "/api/performances?page=1&amount=2",
+    "role": "Participant",
+    "expected": 200,
+    "status": 200,
+    "response": [
+      {
+        "id": "0a583be6-eef4-4786-b12b-4b8da300ef25",
+        "participantDatabaseId": 2,
+        "songDatabaseId": 2,
+        "score": 83,
+        "isCompleted": true
+      },
+      {
+        "id": "28b727f9-dbaa-45c5-819d-95dacc9279b0",
+        "participantDatabaseId": 1,
+        "songDatabaseId": 1,
+        "score": 82,
+        "isCompleted": true
+      }
+    ]
+  },
+  {
+    "test": "Учасник не редагує каталог",
+    "method": "POST",
+    "path": "/api/songs",
+    "role": "Participant",
+    "expected": 403,
+    "status": 403,
+    "response": null
+  },
+  {
+    "test": "Учасник реєструє власний виступ",
+    "method": "POST",
+    "path": "/api/performances/submit",
+    "role": "Participant",
+    "expected": 201,
+    "status": 201,
+    "response": {
+      "id": "58f1a408-e7cc-4192-a044-da1e347c779a",
+      "participantDatabaseId": 7,
+      "songDatabaseId": 1,
+      "score": 0,
+      "isCompleted": false
+    }
+  },
+  {
+    "test": "Учасник не виставляє оцінку",
+    "method": "PUT",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a/score",
+    "role": "Participant",
+    "expected": 403,
+    "status": 403,
+    "response": null
+  },
+  {
+    "test": "Учасник не видаляє виступ",
+    "method": "DELETE",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
+    "role": "Participant",
+    "expected": 403,
+    "status": 403,
+    "response": null
+  },
+  {
+    "test": "Вхід Jury",
+    "method": "POST",
+    "path": "/login?useCookies=false",
+    "role": "Anonymous",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "tokenType": "Bearer",
+      "accessToken": "[приховано]",
+      "expiresIn": 3600,
+      "refreshToken": "[приховано]"
+    }
+  },
+  {
+    "test": "Роль облікового запису",
+    "method": "GET",
+    "path": "/api/account/me",
+    "role": "Jury",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "displayName": "Jury",
+      "email": "jury@example.test",
+      "roles": [
+        "Jury"
+      ]
+    }
+  },
+  {
+    "test": "Вхід Administrator",
+    "method": "POST",
+    "path": "/login?useCookies=false",
+    "role": "Anonymous",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "tokenType": "Bearer",
+      "accessToken": "[приховано]",
+      "expiresIn": 3600,
+      "refreshToken": "[приховано]"
+    }
+  },
+  {
+    "test": "Роль облікового запису",
+    "method": "GET",
+    "path": "/api/account/me",
+    "role": "Administrator",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "displayName": "Administrator",
+      "email": "admin@example.test",
+      "roles": [
+        "Administrator"
+      ]
+    }
+  },
+  {
+    "test": "Журі не створює пісні",
+    "method": "POST",
+    "path": "/api/songs",
+    "role": "Jury",
+    "expected": 403,
+    "status": 403,
+    "response": null
+  },
+  {
+    "test": "Журі оцінює виступ",
+    "method": "PUT",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a/score",
+    "role": "Jury",
+    "expected": 204,
+    "status": 204,
+    "response": null
+  },
+  {
+    "test": "Перевірка оцінки",
+    "method": "GET",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
+    "role": "Participant",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "id": "58f1a408-e7cc-4192-a044-da1e347c779a",
+      "participantDatabaseId": 7,
+      "songDatabaseId": 1,
+      "score": 91.5,
+      "isCompleted": true
+    }
+  },
+  {
+    "test": "Журі не видаляє виступ",
+    "method": "DELETE",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
+    "role": "Jury",
+    "expected": 403,
+    "status": 403,
+    "response": null
+  },
+  {
+    "test": "Адміністратор додає пісню",
+    "method": "POST",
+    "path": "/api/songs",
+    "role": "Administrator",
+    "expected": 201,
+    "status": 201,
+    "response": {
+      "id": "4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
+      "title": "Тестова пісня",
+      "originalArtist": "MusicContest",
+      "durationSeconds": 200,
+      "key": "до мажор"
+    }
+  },
+  {
+    "test": "Адміністратор змінює пісню",
+    "method": "PUT",
+    "path": "/api/songs/4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
+    "role": "Administrator",
+    "expected": 204,
+    "status": 204,
+    "response": null
+  },
+  {
+    "test": "Адміністратор видаляє пісню",
+    "method": "DELETE",
+    "path": "/api/songs/4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
+    "role": "Administrator",
+    "expected": 204,
+    "status": 204,
+    "response": null
+  },
+  {
+    "test": "Адміністратор видаляє виступ",
+    "method": "DELETE",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
+    "role": "Administrator",
+    "expected": 204,
+    "status": 204,
+    "response": null
+  },
+  {
+    "test": "Видалений виступ",
+    "method": "GET",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
+    "role": "Participant",
+    "expected": 404,
+    "status": 404,
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+      "title": "Not Found",
+      "status": 404,
+      "traceId": "00-86e02d98106d30e8ef8e11e1dbb54a93-01a6f6bfc519e9bd-00"
+    }
+  },
+  {
+    "test": "Оновлення токена",
+    "method": "POST",
+    "path": "/refresh",
+    "role": "Anonymous",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "tokenType": "Bearer",
+      "accessToken": "[приховано]",
+      "expiresIn": 3600,
+      "refreshToken": "[приховано]"
+    }
+  },
+  {
+    "test": "Доступ з оновленим токеном",
+    "method": "GET",
+    "path": "/api/account/me",
+    "role": "Participant",
+    "expected": 200,
+    "status": 200,
+    "response": {
+      "displayName": "Навчальна учасниця",
+      "email": "participant-01a1c41e5d07@example.test",
+      "roles": [
+        "Participant"
+      ]
+    }
+  }
+]

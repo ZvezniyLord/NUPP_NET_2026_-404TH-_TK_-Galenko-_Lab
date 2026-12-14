@@ -1,10 +1,11 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using MusicContest.Infrastructure.Models;
 
 namespace MusicContest.Infrastructure.Data;
 
-public sealed class MusicContestContext(DbContextOptions<MusicContestContext> options) : DbContext(options)
+public sealed class MusicContestContext(DbContextOptions<MusicContestContext> options) : IdentityDbContext<ContestUser>(options)
 {
     public DbSet<ContestParticipantModel> Participants => Set<ContestParticipantModel>();
     public DbSet<SoloSingerModel> SoloSingers => Set<SoloSingerModel>();
@@ -15,6 +16,15 @@ public sealed class MusicContestContext(DbContextOptions<MusicContestContext> op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<ContestUser>(entity =>
+        {
+            entity.Property(x => x.DisplayName).IsRequired().HasMaxLength(150);
+            entity.HasOne(x => x.ContestParticipant).WithOne()
+                .HasForeignKey<ContestUser>(x => x.ParticipantDatabaseId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
         // TPT (table-per-type): спільна таблиця + окрема таблиця на тип-нащадок.
         modelBuilder.Entity<ContestParticipantModel>(entity =>
         {
@@ -98,6 +108,13 @@ public static class MusicContestDatabase
 {
     public static string PathToDatabase()
     {
+        var configured = Environment.GetEnvironmentVariable("MUSICCONTEST_DB_PATH");
+        if (!string.IsNullOrWhiteSpace(configured))
+        {
+            var path = System.IO.Path.GetFullPath(configured);
+            Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
+            return path;
+        }
         string? dir = Directory.GetCurrentDirectory();
         while (dir is not null && !File.Exists(System.IO.Path.Combine(dir, "MusicContest.sln")))
             dir = Directory.GetParent(dir)?.FullName;

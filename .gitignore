@@ -24,3 +24,7 @@ packages/
 
 # Portable .NET SDK (завантажений локально, не є частиною коду)
 .tools/
+
+# Lab5 local logs and secrets
+.lab5-logs/
+.env.lab5
