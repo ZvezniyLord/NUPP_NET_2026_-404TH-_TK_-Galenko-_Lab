@@ -9,11 +9,12 @@
 Запит і сценарій                                Роль          HTTP   Фактична відповідь
 
 GET /api/songs?page=1&amount=2 Публічний        Anonymous     200    [{"id":
-каталог                                                              "38c32865-8c64-460d-9b44-489a83785752",
-                                                                     "title": "Обійми", "originalArtist": "Океан Ельзи",
-                                                                     "durationSeconds": 242, "key": "мі мінор"}, {"id":
-                                                                     "6cbdfc00-e959-4a18-8329-4c98b9702566",
-                                                                     "title": "Україна", "originalArtist"...
+каталог                                                              "0d5a3e67-c18b-4064-bd6b-8998adfb094d",
+                                                                     "title": "Україна", "originalArtist": "Тарас
+                                                                     Петриненко", "durationSeconds": 247, "key":
+                                                                     "соль мажор"}, {"id":
+                                                                     "49184de0-3bd5-4b09-9f37-27d79f819497",
+                                                                     "title": "Тримай", "original...
 
 GET /api/performances Запит без токена          Anonymous     401    Без тіла відповіді
 
@@ -31,7 +32,7 @@ POST /register Повторна реєстрація              Anonymous     
                                                                      n-15.5.1", "title": "One or more validation errors
                                                                      occurred.", "status": 400, "errors":
                                                                      {"DuplicateUserName": ["Username
-                                                                     'participant-3a7d77ee9e73@example.test' is
+                                                                     'participant-01a1c41e5d07@example.test' is
                                                                      already tak...
 
 POST /login?useCookies=false Невірний пароль    Anonymous     401    {"type": "https://tools.ietf.org/html/rfc9110#sectio
@@ -45,28 +46,28 @@ POST /login?useCookies=false Вхід Participant   Anonymous     200    {"token
                                                                      "[приховано]"}
 
 GET /api/account/me Роль облікового запису      Participant   200    {"displayName": "", "email":
-                                                                     "participant-3a7d77ee9e73@example.test",
+                                                                     "participant-01a1c41e5d07@example.test",
                                                                      "roles": ["Participant"]}
 
 GET /api/performances?page=1&amount=2           Participant   200    [{"id":
-Виступи після входу                                                  "1079799d-341a-40d4-aaa1-75091af9189e",
-                                                                     "participantDatabaseId": 3, "songDatabaseId": 3,
-                                                                     "score": 84, "isCompleted": true}, {"id":
-                                                                     "155e46a7-153f-4894-977d-0884a4cb0bf7",
-                                                                     "participantDatabaseId": 1, "songDatabaseId": 4,...
+Виступи після входу                                                  "0a583be6-eef4-4786-b12b-4b8da300ef25",
+                                                                     "participantDatabaseId": 2, "songDatabaseId": 2,
+                                                                     "score": 83, "isCompleted": true}, {"id":
+                                                                     "28b727f9-dbaa-45c5-819d-95dacc9279b0",
+                                                                     "participantDatabaseId": 1, "songDatabaseId": 1,...
 
 POST /api/songs Учасник не редагує каталог      Participant   403    Без тіла відповіді
 
-POST /api/performances/submit Учасник           Participant   201    {"id": "e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+POST /api/performances/submit Учасник           Participant   201    {"id": "58f1a408-e7cc-4192-a044-da1e347c779a",
 реєструє власний виступ                                              "participantDatabaseId": 7, "songDatabaseId": 1,
                                                                      "score": 0, "isCompleted": false}
 
-PUT /api/performances/e3e85c25-086b-4f71-8fe5   Participant   403    Без тіла відповіді
--e7f89fd010f3/score Учасник не виставляє
+PUT /api/performances/58f1a408-e7cc-4192-a04    Participant   403    Без тіла відповіді
+4-da1e347c779a/score Учасник не виставляє
 оцінку
 
-DELETE /api/performances/e3e85c25-086b-4f71-    Participant   403    Без тіла відповіді
-8fe5-e7f89fd010f3 Учасник не видаляє виступ
+DELETE /api/performances/58f1a408-e7cc-4192-a   Participant   403    Без тіла відповіді
+044-da1e347c779a Учасник не видаляє виступ
 
 
 
@@ -90,42 +91,42 @@ GET /api/account/me Роль облікового запису        Administra
 
 POST /api/songs Журі не створює пісні             Jury            403    Без тіла відповіді
 
-PUT /api/performances/e3e85c25-086b-4f71-8fe5     Jury            204    Без тіла відповіді
--e7f89fd010f3/score Журі оцінює виступ
+PUT /api/performances/58f1a408-e7cc-4192-a04      Jury            204    Без тіла відповіді
+4-da1e347c779a/score Журі оцінює виступ
 
-GET /api/performances/e3e85c25-086b-4f71-8fe5     Participant     200    {"id": "e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
--e7f89fd010f3 Перевірка оцінки                                           "participantDatabaseId": 7, "songDatabaseId": 1,
+GET /api/performances/58f1a408-e7cc-4192-a04      Participant     200    {"id": "58f1a408-e7cc-4192-a044-da1e347c779a",
+4-da1e347c779a Перевірка оцінки                                          "participantDatabaseId": 7, "songDatabaseId": 1,
                                                                          "score": 91.5, "isCompleted": true}
 
-DELETE /api/performances/e3e85c25-086b-4f71-      Jury            403    Без тіла відповіді
-8fe5-e7f89fd010f3 Журі не видаляє виступ
+DELETE /api/performances/58f1a408-e7cc-4192-a     Jury            403    Без тіла відповіді
+044-da1e347c779a Журі не видаляє виступ
 
-POST /api/songs Адміністратор додає пісню         Administrator   201    {"id": "2e7ed3f8-bb69-4c7a-bf85-3874b90b21cd",
+POST /api/songs Адміністратор додає пісню         Administrator   201    {"id": "4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
                                                                          "title": "Тестова пісня", "originalArtist":
                                                                          "MusicContest", "durationSeconds": 200, "key":
                                                                          "до мажор"}
 
-PUT /api/songs/2e7ed3f8-bb69-4c7a-bf85-3874b9     Administrator   204    Без тіла відповіді
-0b21cd Адміністратор змінює пісню
+PUT /api/songs/4c7f11a3-4925-40af-b168-6f8af7c    Administrator   204    Без тіла відповіді
+8aaa2 Адміністратор змінює пісню
 
-DELETE /api/songs/2e7ed3f8-bb69-4c7a-bf85-387     Administrator   204    Без тіла відповіді
-4b90b21cd Адміністратор видаляє пісню
+DELETE /api/songs/4c7f11a3-4925-40af-b168-6f8     Administrator   204    Без тіла відповіді
+af7c8aaa2 Адміністратор видаляє пісню
 
-DELETE /api/performances/e3e85c25-086b-4f71-      Administrator   204    Без тіла відповіді
-8fe5-e7f89fd010f3 Адміністратор видаляє
+DELETE /api/performances/58f1a408-e7cc-4192-a     Administrator   204    Без тіла відповіді
+044-da1e347c779a Адміністратор видаляє
 виступ
 
-GET /api/performances/e3e85c25-086b-4f71-8fe5     Participant     404    {"type": "https://tools.ietf.org/html/rfc9110#sectio
--e7f89fd010f3 Видалений виступ                                           n-15.5.5", "title": "Not Found", "status": 404,
-                                                                         "traceId": "00-6d967e7a98989ad9090dcdf70291c2
-                                                                         d8-c807a68ee7f6a841-00"}
+GET /api/performances/58f1a408-e7cc-4192-a04      Participant     404    {"type": "https://tools.ietf.org/html/rfc9110#sectio
+4-da1e347c779a Видалений виступ                                          n-15.5.5", "title": "Not Found", "status": 404,
+                                                                         "traceId": "00-86e02d98106d30e8ef8e11e1dbb54
+                                                                         a93-01a6f6bfc519e9bd-00"}
 
 POST /refresh Оновлення токена                    Anonymous       200    {"tokenType": "Bearer", "accessToken":
                                                                          "[приховано]", "expiresIn": 3600, "refreshToken":
                                                                          "[приховано]"}
 
 GET /api/account/me Доступ з оновленим            Participant     200    {"displayName": "Навчальна учасниця", "email":
-токеном                                                                  "participant-3a7d77ee9e73@example.test",
+токеном                                                                  "participant-01a1c41e5d07@example.test",
                                                                          "roles": ["Participant"]}
 
 

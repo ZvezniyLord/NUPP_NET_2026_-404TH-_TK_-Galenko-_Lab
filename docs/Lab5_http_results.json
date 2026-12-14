@@ -8,18 +8,18 @@
     "status": 200,
     "response": [
       {
-        "id": "38c32865-8c64-460d-9b44-489a83785752",
-        "title": "Обійми",
-        "originalArtist": "Океан Ельзи",
-        "durationSeconds": 242,
-        "key": "мі мінор"
-      },
-      {
-        "id": "6cbdfc00-e959-4a18-8329-4c98b9702566",
+        "id": "0d5a3e67-c18b-4064-bd6b-8998adfb094d",
         "title": "Україна",
         "originalArtist": "Тарас Петриненко",
         "durationSeconds": 247,
         "key": "соль мажор"
+      },
+      {
+        "id": "49184de0-3bd5-4b09-9f37-27d79f819497",
+        "title": "Тримай",
+        "originalArtist": "Христина Соловій",
+        "durationSeconds": 213,
+        "key": "ля мінор"
       }
     ]
   },
@@ -90,10 +90,10 @@
       "status": 400,
       "errors": {
         "DuplicateUserName": [
-          "Username 'participant-3a7d77ee9e73@example.test' is already taken."
+          "Username 'participant-01a1c41e5d07@example.test' is already taken."
         ],
         "DuplicateEmail": [
-          "Email 'participant-3a7d77ee9e73@example.test' is already taken."
+          "Email 'participant-01a1c41e5d07@example.test' is already taken."
         ]
       }
     }
@@ -144,7 +144,7 @@
     "status": 200,
     "response": {
       "displayName": "",
-      "email": "participant-3a7d77ee9e73@example.test",
+      "email": "participant-01a1c41e5d07@example.test",
       "roles": [
         "Participant"
       ]
@@ -159,17 +159,17 @@
     "status": 200,
     "response": [
       {
-        "id": "1079799d-341a-40d4-aaa1-75091af9189e",
-        "participantDatabaseId": 3,
-        "songDatabaseId": 3,
-        "score": 84,
+        "id": "0a583be6-eef4-4786-b12b-4b8da300ef25",
+        "participantDatabaseId": 2,
+        "songDatabaseId": 2,
+        "score": 83,
         "isCompleted": true
       },
       {
-        "id": "155e46a7-153f-4894-977d-0884a4cb0bf7",
+        "id": "28b727f9-dbaa-45c5-819d-95dacc9279b0",
         "participantDatabaseId": 1,
-        "songDatabaseId": 4,
-        "score": 85,
+        "songDatabaseId": 1,
+        "score": 82,
         "isCompleted": true
       }
     ]
@@ -191,7 +191,7 @@
     "expected": 201,
     "status": 201,
     "response": {
-      "id": "e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+      "id": "58f1a408-e7cc-4192-a044-da1e347c779a",
       "participantDatabaseId": 7,
       "songDatabaseId": 1,
       "score": 0,
@@ -201,7 +201,7 @@
   {
     "test": "Учасник не виставляє оцінку",
     "method": "PUT",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3/score",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a/score",
     "role": "Participant",
     "expected": 403,
     "status": 403,
@@ -210,7 +210,7 @@
   {
     "test": "Учасник не видаляє виступ",
     "method": "DELETE",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
     "role": "Participant",
     "expected": 403,
     "status": 403,
@@ -286,7 +286,7 @@
   {
     "test": "Журі оцінює виступ",
     "method": "PUT",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3/score",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a/score",
     "role": "Jury",
     "expected": 204,
     "status": 204,
@@ -295,12 +295,12 @@
   {
     "test": "Перевірка оцінки",
     "method": "GET",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
     "role": "Participant",
     "expected": 200,
     "status": 200,
     "response": {
-      "id": "e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+      "id": "58f1a408-e7cc-4192-a044-da1e347c779a",
       "participantDatabaseId": 7,
       "songDatabaseId": 1,
       "score": 91.5,
@@ -310,7 +310,7 @@
   {
     "test": "Журі не видаляє виступ",
     "method": "DELETE",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
     "role": "Jury",
     "expected": 403,
     "status": 403,
@@ -324,7 +324,7 @@
     "expected": 201,
     "status": 201,
     "response": {
-      "id": "2e7ed3f8-bb69-4c7a-bf85-3874b90b21cd",
+      "id": "4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
       "title": "Тестова пісня",
       "originalArtist": "MusicContest",
       "durationSeconds": 200,
@@ -334,7 +334,7 @@
   {
     "test": "Адміністратор змінює пісню",
     "method": "PUT",
-    "path": "/api/songs/2e7ed3f8-bb69-4c7a-bf85-3874b90b21cd",
+    "path": "/api/songs/4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
     "role": "Administrator",
     "expected": 204,
     "status": 204,
@@ -343,7 +343,7 @@
   {
     "test": "Адміністратор видаляє пісню",
     "method": "DELETE",
-    "path": "/api/songs/2e7ed3f8-bb69-4c7a-bf85-3874b90b21cd",
+    "path": "/api/songs/4c7f11a3-4925-40af-b168-6f8af7c8aaa2",
     "role": "Administrator",
     "expected": 204,
     "status": 204,
@@ -352,7 +352,7 @@
   {
     "test": "Адміністратор видаляє виступ",
     "method": "DELETE",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
     "role": "Administrator",
     "expected": 204,
     "status": 204,
@@ -361,7 +361,7 @@
   {
     "test": "Видалений виступ",
     "method": "GET",
-    "path": "/api/performances/e3e85c25-086b-4f71-8fe5-e7f89fd010f3",
+    "path": "/api/performances/58f1a408-e7cc-4192-a044-da1e347c779a",
     "role": "Participant",
     "expected": 404,
     "status": 404,
@@ -369,7 +369,7 @@
       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
       "title": "Not Found",
       "status": 404,
-      "traceId": "00-6d967e7a98989ad9090dcdf70291c2d8-c807a68ee7f6a841-00"
+      "traceId": "00-86e02d98106d30e8ef8e11e1dbb54a93-01a6f6bfc519e9bd-00"
     }
   },
   {
@@ -395,7 +395,7 @@
     "status": 200,
     "response": {
       "displayName": "Навчальна учасниця",
-      "email": "participant-3a7d77ee9e73@example.test",
+      "email": "participant-01a1c41e5d07@example.test",
       "roles": [
         "Participant"
       ]
