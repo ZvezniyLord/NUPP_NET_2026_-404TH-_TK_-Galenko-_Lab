@@ -1,0 +1,70 @@
+name: Lab5 Identity API verification
+on:
+  push:
+    branches: [lab5]
+  workflow_dispatch:
+
+concurrency:
+  group: lab5-identity
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Збірка та регресійні тести
+        run: |
+          dotnet restore MusicContest.sln
+          dotnet build MusicContest.sln -c Release --no-restore
+          dotnet test MusicContest.sln -c Release --no-build
+      - name: Перевірка Identity через HTTP
+        shell: bash
+        run: |
+          set -euo pipefail
+          export MUSICCONTEST_DB_PATH="$RUNNER_TEMP/lab5.db"
+          export IdentitySeed__AdministratorEmail="admin@example.test"
+          export IdentitySeed__JuryEmail="jury@example.test"
+          export IdentitySeed__AdministratorPassword="Aa9!$(openssl rand -hex 24)"
+          export IdentitySeed__JuryPassword="Aa9!$(openssl rand -hex 24)"
+          echo "::add-mask::$IdentitySeed__AdministratorPassword"
+          echo "::add-mask::$IdentitySeed__JuryPassword"
+          dotnet run --project MusicContest.Console -c Release --no-build -- --lab3-only
+          dotnet run --project MusicContest.REST -c Release --no-build --no-launch-profile --urls http://127.0.0.1:5084 > "$RUNNER_TEMP/lab5-api.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; tail -n 50 "$RUNNER_TEMP/lab5-api.log"' EXIT
+          for i in {1..40}; do
+            if curl --fail --silent http://127.0.0.1:5084/swagger/v1/swagger.json > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:5084/swagger/v1/swagger.json > /dev/null
+          python scripts/check_lab5_api.py
+      - name: Сформувати PDF із фактичних відповідей
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core poppler-utils
+          python -m pip install --quiet reportlab
+          python scripts/generate_lab5_report.py
+          python scripts/check_pdf_language.py docs/Lab5_Report.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab5-verified-report
+          path: |
+            docs/Lab5_Report.pdf
+            docs/Lab5_http_results.json
+            docs/Lab5_Report_preview.png
+      - name: Зберегти підтверджені результати в lab5
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/Lab5_http_results.json docs/Lab5_Report.pdf docs/Lab5_Report_extracted.txt docs/Lab5_Report_preview.png
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(lab5): verified Identity HTTP results and PDF [skip ci]"
+            git push origin HEAD:lab5
+          fi
